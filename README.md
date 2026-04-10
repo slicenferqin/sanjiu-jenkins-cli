@@ -6,6 +6,10 @@
 - 内置 Claude Code / Codex Skill，安装后可直接对话式操作 Jenkins
 - 结构化 JSON 输出，对 AI 和脚本都友好
 
+## 演示
+
+https://github.com/slicenferqin/sanjiu-jenkins-cli/raw/main/assets/demo.mp4
+
 ## 安装
 
 ### 方式一：pip 安装（推荐）
