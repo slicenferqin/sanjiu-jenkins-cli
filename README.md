@@ -8,7 +8,7 @@
 
 ## 演示
 
-https://github.com/slicenferqin/sanjiu-jenkins-cli/raw/main/assets/demo.mp4
+![demo](assets/demo.gif)
 
 ## 安装
 
