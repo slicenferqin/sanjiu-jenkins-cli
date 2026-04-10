@@ -1,5 +1,5 @@
 [project]
-name = "yw-jenkins-cli"
+name = "sanjiu-jenkins-cli"
 version = "0.1.0"
 description = "A simple Jenkins CI/CD CLI tool for triggering builds, monitoring status, and streaming logs"
 readme = "README.md"
@@ -11,7 +11,7 @@ dependencies = [
 ]
 
 [project.scripts]
-yw-cicd = "jenkins_cli.cli:cli"
+sj-cicd = "jenkins_cli.cli:cli"
 
 [build-system]
 requires = ["hatchling"]

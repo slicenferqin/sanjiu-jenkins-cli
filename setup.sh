@@ -23,7 +23,7 @@ SKIP_AUTH=false
 # 脚本所在目录（支持 git clone 后直接 bash setup.sh）
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CONFIG_FILE="$HOME/.jenkins-cli"
-SKILL_NAME="yw-cicd"
+SKILL_NAME="sj-cicd"
 SKILL_SOURCE="$REPO_DIR/skill/SKILL.md"
 
 echo
@@ -52,13 +52,13 @@ fi
 info "Python $PY_VERSION"
 
 # ── Step 2: 安装 CLI ─────────────────────────────────────────────
-step "【2/4】安装 yw-cicd CLI"
+step "【2/4】安装 sj-cicd CLI"
 
 cd "$REPO_DIR"
 pip install -e . -q 2>&1 | tail -1 || pip install . -q 2>&1 | tail -1
 
-if command -v yw-cicd &>/dev/null; then
-    info "CLI 已安装: $(which yw-cicd) ($(yw-cicd --version 2>&1 | tail -1))"
+if command -v sj-cicd &>/dev/null; then
+    info "CLI 已安装: $(which sj-cicd) ($(sj-cicd --version 2>&1 | tail -1))"
 else
     error "CLI 安装失败"
     echo "  尝试手动安装: pip install -e ."
@@ -69,15 +69,15 @@ fi
 step "【3/4】配置 Jenkins 认证"
 
 if [[ "$SKIP_AUTH" == "true" ]]; then
-    if [[ -f "$CONFIG_FILE" ]] && yw-cicd auth &>/dev/null; then
+    if [[ -f "$CONFIG_FILE" ]] && sj-cicd auth &>/dev/null; then
         info "已有有效配置，跳过"
     else
         warn "跳过认证配置（使用 --skip-auth），请稍后手动配置 $CONFIG_FILE"
     fi
 elif [[ -f "$CONFIG_FILE" ]]; then
     info "发现配置文件: $CONFIG_FILE"
-    if yw-cicd auth &>/dev/null; then
-        FULL_NAME=$(yw-cicd auth 2>/dev/null | python3 -c "import sys,json; print(json.load(sys.stdin).get('fullName',''))" 2>/dev/null || echo "")
+    if sj-cicd auth &>/dev/null; then
+        FULL_NAME=$(sj-cicd auth 2>/dev/null | python3 -c "import sys,json; print(json.load(sys.stdin).get('fullName',''))" 2>/dev/null || echo "")
         info "认证有效 (${FULL_NAME})"
     else
         warn "配置文件存在但认证失败，重新配置..."
@@ -110,8 +110,8 @@ EOF
     chmod 600 "$CONFIG_FILE"
     info "配置已写入 $CONFIG_FILE (权限 600)"
 
-    if yw-cicd auth &>/dev/null; then
-        FULL_NAME=$(yw-cicd auth 2>/dev/null | python3 -c "import sys,json; print(json.load(sys.stdin).get('fullName',''))" 2>/dev/null || echo "")
+    if sj-cicd auth &>/dev/null; then
+        FULL_NAME=$(sj-cicd auth 2>/dev/null | python3 -c "import sys,json; print(json.load(sys.stdin).get('fullName',''))" 2>/dev/null || echo "")
         info "认证成功！欢迎, ${FULL_NAME:-$jenkins_user}"
     else
         error "认证失败，请检查 URL / 用户名 / Token"
@@ -178,15 +178,15 @@ echo -e "${GREEN}${BOLD}  ✅ 安装完成！${NC}"
 echo -e "${BOLD}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
 echo
 echo -e "  ${BOLD}常用命令:${NC}"
-echo "    yw-cicd list              # 列出所有任务"
-echo "    yw-cicd list <关键词>      # 搜索任务"
-echo "    yw-cicd info <任务名>      # 查看构建参数"
-echo "    yw-cicd build <任务> K=V   # 触发构建"
-echo "    yw-cicd status <任务>      # 最近构建状态"
-echo "    yw-cicd history <任务>     # 构建历史"
-echo "    yw-cicd log <任务> <构建号> # 查看日志"
+echo "    sj-cicd list              # 列出所有任务"
+echo "    sj-cicd list <关键词>      # 搜索任务"
+echo "    sj-cicd info <任务名>      # 查看构建参数"
+echo "    sj-cicd build <任务> K=V   # 触发构建"
+echo "    sj-cicd status <任务>      # 最近构建状态"
+echo "    sj-cicd history <任务>     # 构建历史"
+echo "    sj-cicd log <任务> <构建号> # 查看日志"
 echo
-echo -e "  ${BOLD}更多用法:${NC} yw-cicd --help"
+echo -e "  ${BOLD}更多用法:${NC} sj-cicd --help"
 if [[ $INSTALLED_SKILLS -gt 0 ]]; then
     echo
     echo -e "  ${BOLD}AI 对话操作:${NC}"

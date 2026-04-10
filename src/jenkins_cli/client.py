@@ -137,7 +137,7 @@ class JenkinsClient:
             if e.response.status_code == 404:
                 raise JobNotFoundError(
                     f"Not found: {path}\n"
-                    "Check if the job name is correct. Use 'yw-cicd list' to search."
+                    "Check if the job name is correct. Use 'sj-cicd list' to search."
                 ) from e
             raise
 
@@ -246,7 +246,7 @@ class JenkinsClient:
             )
 
         # Extract queue item ID from Location header
-        # Location format: https://cicd.ywwl.com/queue/item/12345/
+        # Location format: https://jenkins.example.com/queue/item/12345/
         location = resp.headers.get("location", "")
         match = re.search(r"/queue/item/(\d+)", location)
         if match:

@@ -44,9 +44,9 @@ def _get_client() -> JenkinsClient:
 
 
 @click.group()
-@click.version_option(package_name="yw-jenkins-cli")
+@click.version_option(package_name="sanjiu-jenkins-cli")
 def cli() -> None:
-    """Jenkins CI/CD CLI tool for cicd.ywwl.com.
+    """Jenkins CI/CD CLI tool.
 
     Manage builds, deployments, and monitoring via Jenkins REST API.
     """
@@ -74,11 +74,11 @@ def list_jobs(filter: str) -> None:
 
     Examples:
 
-        yw-cicd list              # all jobs
+        sj-cicd list              # all jobs
 
-        yw-cicd list DEV-WEB      # jobs matching DEV-WEB
+        sj-cicd list DEV-WEB      # jobs matching DEV-WEB
 
-        yw-cicd list "e-commerce"  # jobs matching e-commerce
+        sj-cicd list "e-commerce"  # jobs matching e-commerce
     """
     client = _get_client()
     try:
@@ -98,9 +98,9 @@ def info(job: str) -> None:
 
     Examples:
 
-        yw-cicd info DEV-WEB-xiaoy-zhibo-wx
+        sj-cicd info DEV-WEB-xiaoy-zhibo-wx
 
-        yw-cicd info "cdn刷新"
+        sj-cicd info "cdn刷新"
     """
     client = _get_client()
     try:
@@ -144,11 +144,11 @@ def build(
 
     Examples:
 
-        yw-cicd build DEV-WEB-xiaoy-zhibo-wx ENV=test BranchName=master
+        sj-cicd build DEV-WEB-xiaoy-zhibo-wx ENV=test BranchName=master
 
-        yw-cicd build DEV-WEB-xiaoy-zhibo-wx ENV=dev --follow-log
+        sj-cicd build DEV-WEB-xiaoy-zhibo-wx ENV=dev --follow-log
 
-        yw-cicd build DEV-WEB-xiaoy-zhibo-wx --no-wait
+        sj-cicd build DEV-WEB-xiaoy-zhibo-wx --no-wait
     """
     # Parse KEY=VALUE params
     build_params: dict[str, str] = {}
@@ -265,9 +265,9 @@ def status(job: str, number: str) -> None:
 
     Examples:
 
-        yw-cicd status DEV-WEB-xiaoy-zhibo-wx        # last build
+        sj-cicd status DEV-WEB-xiaoy-zhibo-wx        # last build
 
-        yw-cicd status DEV-WEB-xiaoy-zhibo-wx 42      # specific build
+        sj-cicd status DEV-WEB-xiaoy-zhibo-wx 42      # specific build
     """
     client = _get_client()
     try:
@@ -288,9 +288,9 @@ def history(job: str, count: int) -> None:
 
     Examples:
 
-        yw-cicd history DEV-WEB-xiaoy-zhibo-wx
+        sj-cicd history DEV-WEB-xiaoy-zhibo-wx
 
-        yw-cicd history DEV-WEB-xiaoy-zhibo-wx -n 5
+        sj-cicd history DEV-WEB-xiaoy-zhibo-wx -n 5
     """
     client = _get_client()
     try:
@@ -312,9 +312,9 @@ def log(job: str, number: int, follow: bool) -> None:
 
     Examples:
 
-        yw-cicd log DEV-WEB-xiaoy-zhibo-wx 10
+        sj-cicd log DEV-WEB-xiaoy-zhibo-wx 10
 
-        yw-cicd log DEV-WEB-xiaoy-zhibo-wx 10 --follow
+        sj-cicd log DEV-WEB-xiaoy-zhibo-wx 10 --follow
     """
     client = _get_client()
     try:
@@ -337,7 +337,7 @@ def stop(job: str, number: int) -> None:
 
     Examples:
 
-        yw-cicd stop DEV-WEB-xiaoy-zhibo-wx 42
+        sj-cicd stop DEV-WEB-xiaoy-zhibo-wx 42
     """
     client = _get_client()
     try:

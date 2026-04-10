@@ -1,3 +1,3 @@
-"""Jenkins CI/CD CLI tool for cicd.ywwl.com."""
+"""Jenkins CI/CD CLI tool."""
 
 __version__ = "0.1.0"

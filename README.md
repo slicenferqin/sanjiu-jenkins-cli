@@ -1,4 +1,4 @@
-# yw-cicd — Jenkins 构建部署命令行工具
+# sj-cicd — Jenkins 构建部署命令行工具
 
 简洁的 Jenkins 命令行工具，一条命令管理构建部署。
 
@@ -11,7 +11,7 @@
 ### 方式一：pip 安装（推荐）
 
 ```bash
-pip install yw-jenkins-cli
+pip install sanjiu-jenkins-cli
 ```
 
 ### 方式二：源码安装（一键脚本，自动引导配置 + 注册 AI Skill）
@@ -62,7 +62,7 @@ export JENKINS_TOKEN="your-api-token"
 ### 验证配置
 
 ```bash
-yw-cicd auth
+sj-cicd auth
 # ✓ Authentication successful
 # {"user": "sanjiu", "fullName": "三酒", ...}
 ```
@@ -72,25 +72,25 @@ yw-cicd auth
 ### 命令一览
 
 ```
-yw-cicd list [FILTER]           列出任务（支持正则过滤）
-yw-cicd info <任务名>            查看任务详情和构建参数
-yw-cicd build <任务名> K=V ...   触发构建
-yw-cicd status <任务名> [构建号]  查看构建状态（默认最近一次）
-yw-cicd history <任务名> [-n N]  查看构建历史（默认最近 10 次）
-yw-cicd log <任务名> <构建号>     查看构建日志
-yw-cicd stop <任务名> <构建号>    停止运行中的构建
-yw-cicd auth                    验证认证配置
+sj-cicd list [FILTER]           列出任务（支持正则过滤）
+sj-cicd info <任务名>            查看任务详情和构建参数
+sj-cicd build <任务名> K=V ...   触发构建
+sj-cicd status <任务名> [构建号]  查看构建状态（默认最近一次）
+sj-cicd history <任务名> [-n N]  查看构建历史（默认最近 10 次）
+sj-cicd log <任务名> <构建号>     查看构建日志
+sj-cicd stop <任务名> <构建号>    停止运行中的构建
+sj-cicd auth                    验证认证配置
 ```
 
 ### 场景 1：搜索任务
 
 ```bash
 # 列出所有任务
-yw-cicd list
+sj-cicd list
 
 # 按关键词搜索（支持正则）
-yw-cicd list order-center
-yw-cicd list "web|frontend"
+sj-cicd list order-center
+sj-cicd list "web|frontend"
 
 # 输出示例：
 # [
@@ -103,7 +103,7 @@ yw-cicd list "web|frontend"
 ### 场景 2：查看任务参数
 
 ```bash
-yw-cicd info DEV-WEB-xiaoy-zhibo-wx
+sj-cicd info DEV-WEB-xiaoy-zhibo-wx
 
 # 输出示例：
 # {
@@ -122,13 +122,13 @@ yw-cicd info DEV-WEB-xiaoy-zhibo-wx
 
 ```bash
 # 带参数触发，等待完成
-yw-cicd build DEV-WEB-xiaoy-zhibo-wx ENV=test BranchName=master
+sj-cicd build DEV-WEB-xiaoy-zhibo-wx ENV=test BranchName=master
 
 # 带参数触发，实时流式日志
-yw-cicd build DEV-WEB-xiaoy-zhibo-wx ENV=test BranchName=master --follow-log
+sj-cicd build DEV-WEB-xiaoy-zhibo-wx ENV=test BranchName=master --follow-log
 
 # 只触发，不等待
-yw-cicd build DEV-WEB-xiaoy-zhibo-wx ENV=dev --no-wait
+sj-cicd build DEV-WEB-xiaoy-zhibo-wx ENV=dev --no-wait
 ```
 
 `build` 命令的完整流程：
@@ -141,10 +141,10 @@ yw-cicd build DEV-WEB-xiaoy-zhibo-wx ENV=dev --no-wait
 
 ```bash
 # 最近一次构建
-yw-cicd status DEV-WEB-xiaoy-zhibo-wx
+sj-cicd status DEV-WEB-xiaoy-zhibo-wx
 
 # 指定构建号
-yw-cicd status DEV-WEB-xiaoy-zhibo-wx 42
+sj-cicd status DEV-WEB-xiaoy-zhibo-wx 42
 
 # 输出示例：
 # {
@@ -161,26 +161,26 @@ yw-cicd status DEV-WEB-xiaoy-zhibo-wx 42
 
 ```bash
 # 最近 10 次
-yw-cicd history DEV-WEB-xiaoy-zhibo-wx
+sj-cicd history DEV-WEB-xiaoy-zhibo-wx
 
 # 最近 5 次
-yw-cicd history DEV-WEB-xiaoy-zhibo-wx -n 5
+sj-cicd history DEV-WEB-xiaoy-zhibo-wx -n 5
 ```
 
 ### 场景 6：查看 / 排查日志
 
 ```bash
 # 查看完整日志
-yw-cicd log DEV-WEB-xiaoy-zhibo-wx 10
+sj-cicd log DEV-WEB-xiaoy-zhibo-wx 10
 
 # 实时流式日志（构建进行中时使用）
-yw-cicd log DEV-WEB-xiaoy-zhibo-wx 10 --follow
+sj-cicd log DEV-WEB-xiaoy-zhibo-wx 10 --follow
 ```
 
 ### 场景 7：停止构建
 
 ```bash
-yw-cicd stop DEV-WEB-xiaoy-zhibo-wx 42
+sj-cicd stop DEV-WEB-xiaoy-zhibo-wx 42
 # ✓ Stop request sent for DEV-WEB-xiaoy-zhibo-wx #42
 ```
 
@@ -189,8 +189,8 @@ yw-cicd stop DEV-WEB-xiaoy-zhibo-wx 42
 完全支持中文任务名，自动 URL 编码：
 
 ```bash
-yw-cicd info "cdn刷新"
-yw-cicd build "cdn刷新" Type=File UriList="https://example.com/path"
+sj-cicd info "cdn刷新"
+sj-cicd build "cdn刷新" Type=File UriList="https://example.com/path"
 ```
 
 ## AI 对话集成（Claude Code / Codex）
@@ -211,13 +211,13 @@ yw-cicd build "cdn刷新" Type=File UriList="https://example.com/path"
 
 ```bash
 # Claude Code
-mkdir -p ~/.claude/skills/yw-cicd
-curl -o ~/.claude/skills/yw-cicd/SKILL.md \
+mkdir -p ~/.claude/skills/sj-cicd
+curl -o ~/.claude/skills/sj-cicd/SKILL.md \
   https://raw.githubusercontent.com/slicenferqin/sanjiu-jenkins-cli/main/skill/SKILL.md
 
 # Codex CLI
-mkdir -p ~/.codex/skills/yw-cicd
-curl -o ~/.codex/skills/yw-cicd/SKILL.md \
+mkdir -p ~/.codex/skills/sj-cicd
+curl -o ~/.codex/skills/sj-cicd/SKILL.md \
   https://raw.githubusercontent.com/slicenferqin/sanjiu-jenkins-cli/main/skill/SKILL.md
 ```
 
